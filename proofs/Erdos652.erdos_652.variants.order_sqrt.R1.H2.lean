@@ -4,7 +4,6 @@ import OMAReductions.R_Erdos652_erdos_652_variants_order_sqrt_R1
 `k*m` radial levels. Adapted from the square-grid proof by @Deldor14. -/
 open scoped EuclideanGeometry
 open Finset Filter
-namespace OMA.E652Rectangle
 noncomputable section
 
 private def anchor (h : ℕ) : ℝ² := WithLp.toLp 2 ![(h : ℝ), 0]
@@ -38,9 +37,7 @@ private theorem grid_dist (m r h : ℕ) (p : Fin m × Fin r) :
   push_cast
   ring
 
-theorem construction (k n m : ℕ) (hk : k ≤ n) (hn : n ≤ m * (k * m)) :
-    ∃ pts : Finset ℝ², pts.card = n ∧
-      k ≤ (pts.filter fun v => distinctDistancesFrom pts v ≤ k + 3*k*m).card := by
+theorem OMA.solution : OMA.R_Erdos652_erdos_652_variants_order_sqrt_R1.H2 := fun k n m hk hn => by
   classical
   let A := (range k).image anchor
   let B := univ.image (grid m (k*m))
@@ -81,7 +78,3 @@ theorem construction (k n m : ℕ) (hk : k ≤ n) (hn : n ≤ m * (k * m)) :
   exact (card_le_card sub).trans ((card_union_le ..).trans <| Nat.add_le_add
     (card_image_le.trans ha.le) (card_image_le.trans (card_range _).le))
 end
-end OMA.E652Rectangle
-
-theorem OMA.solution : OMA.R_Erdos652_erdos_652_variants_order_sqrt_R1.H2 :=
-  OMA.E652Rectangle.construction
