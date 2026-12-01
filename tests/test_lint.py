@@ -59,6 +59,12 @@ lint(PF, PROOF_HEAD + f"theorem OMA.solution : type_of% @{P['decl']} := by\n  so
 lint(PF, PROOF_HEAD + "axiom cheat : False\n" + f"theorem OMA.solution : type_of% @{P['decl']} := cheat.elim\n", False, "axiom", "attack: axiom")
 lint(PF, PROOF_HEAD + f"theorem OMA.solution : type_of% @{P['decl']} := {P['decl']}\n", False, "upstream declaration", "attack: reuse the sorried upstream theorem")
 lint(PF, PROOF_HEAD + f"theorem OMA.solution : type_of% @{P['decl']} := by\n  native_decide\n", False, "native_decide", "attack: native_decide")
+# Compile-time native evaluation (Bernstein's false-theorem list, entry 20231010): Lean.reduceBool/reduceNat run compiled code
+# inside the kernel; check.sh's axiom audit only sees it when OMA.solution depends on it, so the lint refuses it anywhere.
+lint(PF, PROOF_HEAD + "theorem helper : true = Lean.reduceBool true := rfl\n" + f"theorem OMA.solution : type_of% @{P['decl']} := by\n  simp\n", False, "reduceBool", "attack: Lean.reduceBool in a helper")
+lint(PF, PROOF_HEAD + "theorem helper : 2 = Lean.reduceNat 2 := rfl\n" + f"theorem OMA.solution : type_of% @{P['decl']} := by\n  simp\n", False, "reduceNat", "attack: Lean.reduceNat in a helper")
+lint(PF, PROOF_HEAD + "open Lean in\ntheorem helper : true = reduceBool true := rfl\n" + f"theorem OMA.solution : type_of% @{P['decl']} := by\n  simp\n", False, "reduceBool", "attack: reduceBool after open Lean")
+lint(PF, PROOF_HEAD + "open Lean in\ntheorem helper : True := ofReduceBool true true rfl |>.elim\n" + f"theorem OMA.solution : type_of% @{P['decl']} := by\n  simp\n", False, "ofReduceBool", "attack: ofReduceBool after open Lean")
 lint(PF, PROOF_HEAD + "#eval IO.println 1\n" + f"theorem OMA.solution : type_of% @{P['decl']} := by\n  simp\n", False, "#eval", "attack: #eval")
 lint(PF, PROOF_HEAD + "run_cmd pure ()\n" + f"theorem OMA.solution : type_of% @{P['decl']} := by\n  simp\n", False, "run_cmd", "attack: run_cmd")
 lint(PF, PROOF_HEAD + "macro \\x22hi\\x22 : tactic => `(tactic| simp)\n" + f"theorem OMA.solution : type_of% @{P['decl']} := by\n  simp\n", False, "macro", "attack: macro")
