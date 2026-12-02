@@ -40,7 +40,7 @@ if [ -d "$ROOT/statements" ]; then
 fi
 TYPE="$(field type)"
 if [ "$MODULE" != "Mathlib" ]; then
-  LOG="$(timeout 2400 lake build "$MODULE" 2>&1)" || { emit fault "could not build imported module $MODULE" "$LOG"; exit 2; }
+  LOG="$(timeout -k 10 2400 lake build "$MODULE" 2>&1)" || { emit fault "could not build imported module $MODULE" "$LOG"; exit 2; }
 fi
 SUB="OMASubmission_$$.lean"
 { cat "$ROOT/$FILE" 2>/dev/null || cat "$FILE"; printf '\n#print axioms %s\n' "$THM"; } > "$SUB"
