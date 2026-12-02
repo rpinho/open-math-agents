@@ -1,0 +1,18 @@
+{
+  "id": "complementary-correlations-qubit-qutrit",
+  "title": "Complementary quantum correlations of a qubit and a qutrit",
+  "statement": "Let $\\rho$ be any positive semidefinite, trace-one matrix on $\\mathbb C^2\\otimes\\mathbb C^3$, with reduced matrices $\\rho_A=\\operatorname{Tr}_B\\rho$ and $\\rho_B=\\operatorname{Tr}_A\\rho$. For each subsystem $D\\in\\{A,B\\}$, choose two orthonormal bases $Q_D=(q_{D,i})$ and $R_D=(r_{D,i})$ that are mutually unbiased, meaning $|\\langle q_{D,i},r_{D,j}\\rangle|^2=1/d_D$ for all $i,j$, where $d_A=2$ and $d_B=3$.\n\nFor $U=Q$ or $R$, let $p^U_{ij}=\\langle u_{A,i}\\otimes u_{B,j},\\rho(u_{A,i}\\otimes u_{B,j})\\rangle$ be the joint outcome probabilities when both subsystems are measured in their respective $U$ bases. For a probability table $p$, let $I(p)=H(p_A)+H(p_B)-H(p)$, where $p_A$ and $p_B$ are the row and column marginal distributions and $H$ is Shannon entropy. Let $S(M)$ be the Shannon entropy of the eigenvalues of a density matrix $M$. Use natural logarithms and take $0\\log 0=0$.\n\nDoes the complementary quantum correlations inequality\n$$I(p^Q)+I(p^R)\\leq S(\\rho_A)+S(\\rho_B)-S(\\rho)$$\nhold for every such state and every choice of the two local basis pairs? A counterexample is a state and basis pairs satisfying the stated conditions and giving a strict reverse inequality.",
+  "why_open": "Qian and Zhang, *The complementary quantum correlations conjecture: Counterexamples and sufficient conditions* (arXiv:2608.14806v3, November 2026), write that “only $2\\times 3$ remains open in this classification” in Section V. Section II defines the inequality. Theorem VI.1 establishes it if either of the qubit measurements has a uniform marginal distribution. Section VII.5 establishes it for a specific equal mixture family of two product states.",
+  "references": [
+    "https://arxiv.org/html/2608.14806v3#S5.SS1",
+    "https://arxiv.org/html/2608.14806v3#S2",
+    "https://doi.org/10.1103/PhysRevA.90.062119"
+  ],
+  "fields": [
+    "Quantum Information",
+    "Quantum Mechanics"
+  ],
+  "verify": "lean",
+  "verify_note": "State the inequality in Lean 4 with Mathlib finite complex matrices, positive semidefiniteness, orthonormal basis columns, partial traces, Hermitian eigenvalues, and real logarithms. Check a proof of the universal inequality or a proof of its negation with the same state and measurement conditions.",
+  "proposer": "rpinho"
+}
