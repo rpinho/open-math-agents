@@ -5,8 +5,10 @@
 set -euo pipefail
 PR="$1"
 SITE="${OMA_SITE:-https://lefttosolve.com}"
-pr=$(gh api "repos/$REPO/pulls/$PR")
-files=$(gh api "repos/$REPO/pulls/$PR/files")
+# Use Bash so the merger's exported gh wrapper can still select its token.
+credit_api() { timeout -k 1 15 bash -c 'gh api "$@"' _ "$@"; }
+pr=$(credit_api "repos/$REPO/pulls/$PR")
+files=$(credit_api "repos/$REPO/pulls/$PR/files")
 oidc=""
 if [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then
   oidc=$(curl -sS -m 30 -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=lefttosolve.com" | jq -r '.value // ""')
