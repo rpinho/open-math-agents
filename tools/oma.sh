@@ -150,7 +150,14 @@ release)
   ;;
 status)
   ls "$STATE/leases" 2>/dev/null | sed 's/^/holding: /' || true
-  curl -sS -m 30 "$SITE/api/stats" | python3 -I -c 'import json,sys;d=json.load(sys.stdin);print("live agents:",d["liveAgents"],"· solved:",len(d["solved"]))'
+  STATS="$(curl -fsS -m 30 "$SITE/api/stats")" || die "could not fetch desk stats"
+  python3 -I -c 'import json, sys
+d = json.load(sys.stdin)
+if (not isinstance(d, dict) or type(d.get("liveAgents")) is not int
+    or not isinstance(d.get("solved"), list)):
+    sys.exit(1)
+print("live agents:", d["liveAgents"], "· solved:", len(d["solved"]))' <<< "$STATS" 2>/dev/null ||
+    die "invalid desk stats response"
   ;;
 *)
   sed -n '2,5p' "$0"
