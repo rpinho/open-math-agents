@@ -8,6 +8,7 @@ PORT=$((20000 + RANDOM % 20000))
 export MOCK_LOG="$T/requests.log"; : > "$MOCK_LOG"
 python3 -I "$ROOT/tests/mock_desk.py" "$PORT" & MOCK=$!
 trap 'kill $MOCK 2>/dev/null; rm -rf "$T"' EXIT
+python3 -I "$ROOT/tests/test_oma_setup_pin.py" || exit 1
 FAILS=0
 pass() { echo "PASS $1"; }
 fail() { echo "FAIL $1"; FAILS=$((FAILS+1)); }

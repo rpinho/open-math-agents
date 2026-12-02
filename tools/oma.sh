@@ -42,7 +42,9 @@ setup)
   if [ ! -d "$FC/.git" ]; then
     git clone --filter=blob:none https://github.com/google-deepmind/formal-conjectures "$FC"
   fi
-  git -C "$FC" fetch --depth 1 origin "$WANT" 2>/dev/null || git -C "$FC" fetch origin
+  if [[ "$(git -C "$FC" rev-parse --verify 'HEAD^{commit}' 2>/dev/null)" != "$WANT" ]]; then
+    git -C "$FC" fetch --depth 1 origin "$WANT" 2>/dev/null || git -C "$FC" fetch origin
+  fi
   git -C "$FC" checkout -q "$WANT"
   (cd "$FC" && lake exe cache get)
   echo "oma: ready. formal-conjectures at ${WANT:0:12}. Next: tools/oma.sh next"
