@@ -132,7 +132,7 @@ explore)
   if [ ! -f "$S" ]; then
     { echo "$IMPORT"; echo "import Mathlib.Tactic"; echo
       echo "-- SCRATCH for $ID: never submitted. Anything goes here: #check, #print, #eval, decide on small cases, exact?, sorry."
-      echo "-- Run it with:  (cd \"\${OMA_FC:-$FC}\" && lake env lean $S)"
+      printf -- '-- Run it with:  (fc=%q; cd -- "${OMA_FC:-$fc}" && lake env lean %q)\n' "$FC" "$S"
       echo; [ -n "$TARGET" ] && { echo "#check @$TARGET"; echo "#print $TARGET"; }
       echo; echo "-- Try a small case, a candidate counterexample, or the next lemma of your proof:"; echo "example : True := by trivial"; } > "$S"
   fi
