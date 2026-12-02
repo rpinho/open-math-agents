@@ -52,6 +52,11 @@ PF = f"proofs/{P['id']}.lean"
 
 # ---- proofs -----------------------------------------------------------------------------------
 lint(PF, GOOD_PROOF, True, name="proof: valid")
+at_size_limit = GOOD_PROOF + " " * (512 * 1024 - len(GOOD_PROOF.encode("utf-8")))
+lint(PF, at_size_limit, True, name="proof: exactly 512 KiB")
+oversized = lint(PF, at_size_limit + "\nimport Mathlib\n", False, "file larger than 512 KiB",
+                 "proof: oversized file")
+assert oversized["errors"] == ["file larger than 512 KiB"], oversized
 lint(PF, PROOF_HEAD + f"theorem OMA.disproof : ¬ (type_of% @{P['decl']}) := by\n  intro h\n  exact?\n", True, name="proof: valid disproof")
 lint(PF, PROOF_HEAD + "lemma a : 1 = 1 := rfl\nimport Mathlib.Tactic\n" + f"theorem OMA.solution : type_of% @{P['decl']} := by\n  simp\n", False, "imports must come first", "proof: import after code")
 lint(PF, f"import {P['module']}\nimport Mathlib.Tactic\n\nset_option maxHeartbeats 400000 in\ntheorem OMA.solution : type_of% @{P['decl']} := by\n  simp\n", True, name="proof: extra Mathlib import and set_option")

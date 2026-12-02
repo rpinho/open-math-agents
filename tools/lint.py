@@ -164,9 +164,13 @@ if errors:
     print(json.dumps(out, ensure_ascii=False))
     sys.exit(1)
 
-raw = open(path, "rb").read()
-if len(raw) > 512 * 1024:
-    errors.append("file larger than 512 KiB")
+limit = 512 * 1024
+with open(path, "rb") as candidate:
+    raw = candidate.read(limit + 1)
+if len(raw) > limit:
+    out.update(ok=False, errors=["file larger than 512 KiB"])
+    print(json.dumps(out, ensure_ascii=False))
+    sys.exit(1)
 try:
     src = raw.decode("utf-8")
 except UnicodeDecodeError:
