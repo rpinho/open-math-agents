@@ -47,6 +47,8 @@ SUB="OMASubmission_$$.lean"
 LOG="$(timeout 1800 lake env lean "$SUB" 2>&1)"; RC=$?
 rm -f "$SUB"
 [ $RC -eq 124 ] && { emit rejected "timeout: over 30 minutes" "$LOG"; exit 1; }
+# A terminated compiler did not return a compilation verdict.
+[ "$RC" -gt 128 ] && { emit fault "compiler interrupted (exit status $RC)" "$LOG"; exit 2; }
 [ $RC -ne 0 ] && { emit rejected "does not compile" "$LOG"; exit 1; }
 if [ "$TYPE" = "statement" ]; then
   # A statement keeps exactly one sorry (the body of main); the only question a machine can answer is
