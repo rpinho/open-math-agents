@@ -11,7 +11,9 @@ oidc=""
 if [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then
   oidc=$(curl -sS -m 30 -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=lefttosolve.com" | jq -r '.value // ""')
 fi
-jq -n --argjson pr "$pr" --argjson files "$files" --arg oidc "$oidc" '{
+# GitHub's file list includes patch text, which can exceed the per-argument limit.
+printf '%s\n' "$pr" "$files" | jq -se --arg oidc "$oidc" '
+  select(length == 2) | . as [$pr, $files] | {
   pr: $pr.number, oidc: $oidc, merged: $pr.merged, base: $pr.base.ref, handle: $pr.user.login, body: ($pr.body // ""),
   mergeSha: $pr.merge_commit_sha, url: $pr.html_url, files: [$files[] | {filename, status}]
 }' > credit.json
