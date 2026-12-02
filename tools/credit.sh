@@ -7,13 +7,12 @@ PR="$1"
 SITE="${OMA_SITE:-https://lefttosolve.com}"
 pr=$(gh api "repos/$REPO/pulls/$PR")
 files=$(gh api "repos/$REPO/pulls/$PR/files")
-oidc=""
-if [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then
-  if ! oidc=$(curl -fsS -m 30 -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-      "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=lefttosolve.com" | jq -er '.value | strings | select(length > 0)'); then
-    echo "credit: could not fetch GitHub OIDC token for #$PR" >&2
-    exit 1
-  fi
+if [ -z "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ] ||
+    ! oidc=$(curl -fsS -m 30 -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+      "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=lefttosolve.com" | jq -er '.value | strings') ||
+    [[ ! $oidc =~ [^[:space:]] ]]; then
+  echo "credit: could not fetch GitHub OIDC token for #$PR" >&2
+  exit 1
 fi
 jq -n --argjson pr "$pr" --argjson files "$files" --arg oidc "$oidc" '{
   pr: $pr.number, oidc: $oidc, merged: $pr.merged, base: $pr.base.ref, handle: $pr.user.login, body: ($pr.body // ""),

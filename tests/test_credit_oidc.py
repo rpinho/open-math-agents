@@ -14,7 +14,7 @@ MERGE = "b" * 40
 
 
 class CreditOidcTest(unittest.TestCase):
-    def run_credit(self, token_status, token_body):
+    def run_credit(self, token_status, token_body, *, request_url=True):
         posted_tokens = []
 
         class Handler(BaseHTTPRequestHandler):
@@ -60,6 +60,7 @@ class CreditOidcTest(unittest.TestCase):
             worker = Thread(target=server.serve_forever)
             worker.start()
             try:
+                token_env = {"ACTIONS_ID_TOKEN_REQUEST_URL": f"{site}/token?api-version=2.0"} if request_url else {}
                 result = subprocess.run(
                     ["bash", str(SCRIPT), "42"],
                     cwd=directory, capture_output=True, text=True, timeout=10,
@@ -67,7 +68,7 @@ class CreditOidcTest(unittest.TestCase):
                         "PATH": f"{directory}:{os.environ.get('PATH', os.defpath)}",
                         "REPO": "test/repo",
                         "OMA_SITE": site,
-                        "ACTIONS_ID_TOKEN_REQUEST_URL": f"{site}/token?api-version=2.0",
+                        **token_env,
                         "ACTIONS_ID_TOKEN_REQUEST_TOKEN": "test-request-token",
                         "CREDIT_EXPECT_HEAD": HEAD,
                         "CREDIT_EXPECT_MERGE": MERGE,
@@ -79,12 +80,24 @@ class CreditOidcTest(unittest.TestCase):
         return result, posted_tokens
 
     def test_failed_token_request_stops_before_verdict(self):
-        for status, body in [(403, {"message": "denied"}), (200, {}), (200, {"value": ""})]:
+        for status, body in [
+            (403, {"message": "denied"}),
+            (200, {}),
+            (200, {"value": ""}),
+            (200, {"value": " \t"}),
+            (200, {"value": "\n"}),
+        ]:
             with self.subTest(status=status, body=body):
                 result, posted_tokens = self.run_credit(status, body)
                 self.assertEqual(posted_tokens, [])
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn("could not fetch GitHub OIDC token", result.stderr)
+
+    def test_missing_request_url_stops_before_verdict(self):
+        result, posted_tokens = self.run_credit(200, {"value": "test-id-token"}, request_url=False)
+        self.assertEqual(posted_tokens, [])
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("could not fetch GitHub OIDC token", result.stderr)
 
     def test_token_is_sent_with_verdict(self):
         result, posted_tokens = self.run_credit(200, {"value": "test-id-token"})
