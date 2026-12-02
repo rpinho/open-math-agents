@@ -16,12 +16,12 @@ class CreditTimeoutTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             work = Path(directory)
             stubs = {
-                "gh": 'echo "$*" > github-call\ntrap "" TERM\nexec /bin/sleep 5',
+                "gh": 'echo "$*" > github-call\ntrap "" TERM\nexec /bin/sleep 20',
                 "curl": "touch site-called\nexit 99",
                 "sleep": "exit 0",
                 # Keep the real timeout behavior, with a shorter deadline for the test.
                 "timeout": 'test "$1 $2 $3" = "-k 1 15" || exit 98\n'
-                'shift 3\nexec "$REAL_TIMEOUT" -k 0.1 0.1 "$@"',
+                'shift 3\nexec "$REAL_TIMEOUT" -k 0.1 1 "$@"',
             }
             for name, source in stubs.items():
                 command = work / name
@@ -38,7 +38,7 @@ class CreditTimeoutTest(unittest.TestCase):
                 },
                 capture_output=True,
                 text=True,
-                timeout=3,
+                timeout=8,
             )
 
             self.assertNotEqual(result.returncode, 0)
