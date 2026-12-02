@@ -51,6 +51,21 @@ GOOD_PROOF = PROOF_HEAD + f"lemma helper : 1 = 1 := rfl\n\ntheorem OMA.solution 
 PF = f"proofs/{P['id']}.lean"
 
 # ---- proofs -----------------------------------------------------------------------------------
+missing = subprocess.run(
+    [sys.executable, "-I", os.path.join(ROOT, "tools", "lint.py"), PF, "data/catalog.json"],
+    cwd=tmp, capture_output=True, text=True,
+)
+try:
+    result = json.loads(missing.stdout)
+except json.JSONDecodeError:
+    result = {}
+good = (missing.returncode == 1 and not missing.stderr and result.get("ok") is False
+        and result.get("file") == PF
+        and any("cannot read candidate" in error for error in result.get("errors", [])))
+print("PASS" if good else "FAIL", "proof: missing candidate returns a lint error",
+      "" if good else missing.stdout + missing.stderr)
+failures += not good
+
 lint(PF, GOOD_PROOF, True, name="proof: valid")
 lint(PF, PROOF_HEAD + f"theorem OMA.disproof : ¬ (type_of% @{P['decl']}) := by\n  intro h\n  exact?\n", True, name="proof: valid disproof")
 lint(PF, PROOF_HEAD + "lemma a : 1 = 1 := rfl\nimport Mathlib.Tactic\n" + f"theorem OMA.solution : type_of% @{P['decl']} := by\n  simp\n", False, "imports must come first", "proof: import after code")

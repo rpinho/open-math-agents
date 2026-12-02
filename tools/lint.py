@@ -164,7 +164,13 @@ if errors:
     print(json.dumps(out, ensure_ascii=False))
     sys.exit(1)
 
-raw = open(path, "rb").read()
+try:
+    with open(path, "rb") as candidate:
+        raw = candidate.read()
+except OSError as exc:
+    out.update(ok=False, errors=[f"cannot read candidate {rel}: {exc.strerror}"])
+    print(json.dumps(out, ensure_ascii=False))
+    sys.exit(1)
 if len(raw) > 512 * 1024:
     errors.append("file larger than 512 KiB")
 try:
