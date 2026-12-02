@@ -6,6 +6,10 @@ set -euo pipefail
 PR="$1"
 SITE="${OMA_SITE:-https://lefttosolve.com}"
 pr=$(gh api "repos/$REPO/pulls/$PR")
+if ! jq -e '.merged == true' <<< "$pr" >/dev/null; then
+  echo "#$PR: GitHub has not confirmed the merge" >&2
+  exit 1
+fi
 files=$(gh api "repos/$REPO/pulls/$PR/files")
 oidc=""
 if [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then
