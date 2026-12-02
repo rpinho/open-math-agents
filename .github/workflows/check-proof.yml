@@ -76,8 +76,21 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           echo "${{ github.event.pull_request.number }}" > pr.txt
-          [ -f verdict.json ] || echo '{"verdict":"fault","reason":"checker produced no verdict"}' > verdict.json
-          python3 -I -c 'import json;d=json.load(open("verdict.json"));print(d["verdict"], "-", d["reason"])'
+          python3 -I - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("verdict.json")
+          try:
+              data = json.loads(path.read_text(encoding="utf-8"))
+              verdict, reason = data["verdict"], data["reason"]
+              if verdict not in ("accepted", "rejected", "fault") or not isinstance(reason, str):
+                  raise ValueError("invalid checker verdict")
+          except (OSError, ValueError, KeyError, TypeError):
+              verdict, reason = "fault", "checker produced no verdict"
+              path.write_text(json.dumps({"verdict": verdict, "reason": reason}) + "\n", encoding="utf-8")
+          print(verdict, "-", reason)
+          PY
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
