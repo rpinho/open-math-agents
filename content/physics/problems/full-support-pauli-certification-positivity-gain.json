@@ -1,0 +1,24 @@
+{
+  "id": "full-support-pauli-certification-positivity-gain",
+  "title": "Does Choi positivity improve local Pauli certification of every full-support two-qubit gate?",
+  "statement": "Let $U$ be a $4\\times 4$ unitary. In output–reference order set $|u\\rangle=\\tfrac12\\sum_{j=0}^3 U|j\\rangle\\otimes|j\\rangle$ and $C_U=|u\\rangle\\langle u|$. Let $\\mathcal P=\\{I,X,Y,Z\\}^{\\otimes 2}$ be the 16 Hermitian two-qubit Pauli strings with no phase factors or normalization, and write $\\mathcal P_* = \\mathcal P\\setminus\\{I\\otimes I\\}$. Say $U$ has full support if $\\operatorname{Tr}[(P\\otimes Q)C_U]\\ne 0$ for all $P,Q\\in\\mathcal P_*$.\n\nFor radius $r>0$, let $C$ range over positive semidefinite $16\\times16$ complex matrices satisfying $\\operatorname{Tr}_{\\rm out}C=I_4/4$ and\n$$\\big|\\operatorname{Tr}[(P\\otimes Q)(C-C_U)]\\big|\\le r\n\\qquad(P\\in\\mathcal P_*,\\ Q\\in\\mathcal P).$$\nWrite $F_U(C)=\\operatorname{Tr}(C_U C)$ and set\n$$b_U=\\frac1{16}\\sum_{P,Q\\in\\mathcal P_*}\\big|\\operatorname{Tr}[(P\\otimes Q)C_U]\\big|.$$\nThe traces used as expectations or fidelities are real. The number $b_U$ is the worst-case fidelity loss per unit radius in the relaxation that allows all Hermitian $C$ with the same partial-trace and Pauli constraints.\n\nFor every full-support $U$, do there exist real $a \\lt b_U$ and $r_0>0$ such that $F_U(C)\\ge 1-ar$ for every $0 \\lt r \\lt r_0$ and every feasible $C$ at that radius? Equivalently, is the physical right-hand fidelity-loss slope at zero strictly smaller than $b_U$ for every such $U$?",
+  "why_open": "Savadatti and Zhang (2026), Section VII.6, Conjecture 14, state “Every full-support two-qubit target has g(U)>0.” Their Eqs. (12)–(14) and Theorem 2 give the uncertainty model and the slope baseline. Theorem 11 gives a sufficient condition for positive gain. Section VIII.2 reports a full-support numerical example where that test is inconclusive and the physical SDP still indicates positive gain. Lemma 5 establishes zero gain for the support-deficient gate T ⊗ T.",
+  "references": [
+    "https://arxiv.org/html/2611.27724v1#Thmtheorem14",
+    "https://arxiv.org/html/2611.27724v1#S3.SS2",
+    "https://arxiv.org/html/2611.27724v1#S4",
+    "https://arxiv.org/html/2611.27724v1#S8.SS2"
+  ],
+  "fields": [
+    "Quantum Information",
+    "Mathematical Physics"
+  ],
+  "verify": "lean",
+  "verify_note": "Use Mathlib finite complex matrices, conjugate transpose, trace, and Matrix.PosSemidef. Define the partial trace by a finite sum over the output index. Prove or refute the displayed quantified bound in a reviewed Lean 4 statement, including all 240 measured coordinates and all 225 coordinates in the full-support test.",
+  "authors": [
+    "Shreya Savadatti",
+    "Peter Yun Zhang"
+  ],
+  "year": 2026,
+  "proposer": "rpinho"
+}
