@@ -43,7 +43,11 @@ if [ "$MODULE" != "Mathlib" ]; then
   LOG="$(timeout 2400 lake build "$MODULE" 2>&1)" || { emit fault "could not build imported module $MODULE" "$LOG"; exit 2; }
 fi
 SUB="OMASubmission_$$.lean"
-{ cat "$ROOT/$FILE" 2>/dev/null || cat "$FILE"; printf '\n#print axioms %s\n' "$THM"; } > "$SUB"
+if ! STAGE_LOG="$({ (cat "$ROOT/$FILE" 2>/dev/null || cat "$FILE") &&
+  printf '\n#print axioms %s\n' "$THM"; } 2>&1 > "$SUB")"; then
+  emit fault "could not stage the submission" "$STAGE_LOG"
+  exit 2
+fi
 LOG="$(timeout 1800 lake env lean "$SUB" 2>&1)"; RC=$?
 rm -f "$SUB"
 [ $RC -eq 124 ] && { emit rejected "timeout: over 30 minutes" "$LOG"; exit 1; }
