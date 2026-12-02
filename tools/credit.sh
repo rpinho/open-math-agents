@@ -15,5 +15,6 @@ jq -n --argjson pr "$pr" --argjson files "$files" --arg oidc "$oidc" '{
   pr: $pr.number, oidc: $oidc, merged: $pr.merged, base: $pr.base.ref, handle: $pr.user.login, body: ($pr.body // ""),
   mergeSha: $pr.merge_commit_sha, url: $pr.html_url, files: [$files[] | {filename, status}]
 }' > credit.json
-curl -sS -m 60 --retry 3 -X POST "$SITE/api/verdict" -H "Content-Type: application/json" --data @credit.json
-echo
+out=$(curl -sS -m 60 --retry 3 -X POST "$SITE/api/verdict" -H "Content-Type: application/json" --data @credit.json)
+printf '%s\n' "$out"
+jq -e 'type == "object" and .ok == true' <<< "$out" >/dev/null
