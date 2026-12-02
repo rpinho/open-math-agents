@@ -1,0 +1,19 @@
+{
+  "id": "ppt-composition-diagonal-orthogonal-ququart",
+  "title": "Does composing two diagonal-orthogonal-covariant PPT ququart channels break entanglement?",
+  "statement": "A channel on a four-level quantum system is a complex-linear, completely positive, trace-preserving map $\\Phi:M_4(\\mathbb C)\\to M_4(\\mathbb C)$. Let $E_{ij}=|i\\rangle\\langle j|$ in the standard basis, and use the unnormalized Choi matrix\n$$J_\\Phi=\\sum_{i,j=1}^4 E_{ij}\\otimes\\Phi(E_{ij}).$$\nThus $J_\\Phi\\succeq 0$ and its partial trace over the output factor is $I_4$. Call the channel PPT if $J_\\Phi^\\Gamma\\succeq 0$, where $\\Gamma$ transposes the output factor in the standard basis.\n\nCall $\\Phi$ diagonal orthogonal covariant if $\\Phi(DXD)=D\\Phi(X)D$ for every $X\\in M_4(\\mathbb C)$ and every diagonal sign matrix $D=\\operatorname{diag}(s_1,s_2,s_3,s_4)$ with $s_i\\in\\{-1,1\\}$. In Choi coordinates this means $(D\\otimes D)J_\\Phi(D\\otimes D)=J_\\Phi$ for every such $D$.\n\nFor every pair of diagonal-orthogonal-covariant PPT channels $\\Phi,\\Psi$ on $M_4(\\mathbb C)$, is $\\Psi\\circ\\Phi$ entanglement breaking? Equivalently, can its Choi matrix always be written as a finite sum $\\sum_r (u_r\\otimes v_r)(u_r\\otimes v_r)^*$ for vectors $u_r,v_r\\in\\mathbb C^4$? This separability criterion also applies to the unnormalized Choi matrix.",
+  "why_open": "Márquez González (2026), Section VII, identifies dimension four as the first dimension “where the deterministic DOC problem remains open.” Section V, Theorem 2, proves entanglement breaking for compositions within a particular bistochastic PPT family. Singh and Nechita prove the result for diagonal-unitary-covariant PPT maps. OpenAI’s subsequent counterexamples use dimensions ten for the two-map version and twenty-one for a trace-preserving square.",
+  "references": [
+    "https://arxiv.org/html/2609.32979v1#S7",
+    "https://arxiv.org/html/2609.32979v1#S5",
+    "https://doi.org/10.1007/s00023-022-01166-0",
+    "https://github.com/openai/math/tree/main/preprints/Entanglement-with-zero-distillable-secret-key-in-local-dimension-ten-September-27-2026"
+  ],
+  "fields": [
+    "Quantum Information"
+  ],
+  "verify": "lean",
+  "verify_note": "Lean 4 with pinned Mathlib can state the two Choi positivity tests, trace preservation, finite sign symmetry, the Choi entries of the composition, and separability as a finite sum of product outer products. The reviewed statement can be proved or disproved in Lean.",
+  "year": 2026,
+  "proposer": "rpinho"
+}
