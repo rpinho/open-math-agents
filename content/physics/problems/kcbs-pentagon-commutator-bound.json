@@ -1,0 +1,21 @@
+{
+  "id": "kcbs-pentagon-commutator-bound",
+  "title": "Commutator bound for KCBS pentagons of arbitrary-rank projectors",
+  "statement": "The Klyachko–Can–Binicioğlu–Shumovsky (KCBS) pentagon uses five yes/no projective measurements. A deterministic noncontextual assignment can give at most two yes outcomes when adjacent outcomes are exclusive.\n\nFor every integer $d\\ge 1$, let $P_i\\in M_d(\\mathbb C)$, $i\\in\\mathbb Z/5\\mathbb Z$, be orthogonal projections, so $P_i=P_i^*=P_i^2$. Assume $P_iP_{i+1}=0$ for every $i$. Set $S=\\sum_i P_i$ and $t_i=\\|P_iP_{i+2}-P_{i+2}P_i\\|_{\\mathrm{op}}$, where the norm is the operator norm induced by the Euclidean norm on $\\mathbb C^d$. Let the binary measurement for $P_i$ have projectors $P_i$ and $I-P_i$. Equivalently, $t_i$ is the maximum over input density matrices of the total-variation distance between the two outcome distributions obtained by applying the Lüders measurements for $P_i$ and $P_{i+2}$ in opposite orders to the same input, with outcomes indexed by measurement.\n\nDoes every such pentagon satisfy\n$$\\lambda_{\\max}(S)-2\\le\\max_{i\\in\\mathbb Z/5\\mathbb Z} t_i t_{i+1},$$\nwhere $\\lambda_{\\max}(S)$ is the largest eigenvalue of the self-adjoint matrix $S$? Equivalently, does the bound hold with $v^*Sv$ in place of $\\lambda_{\\max}(S)$ for every unit vector $v\\in\\mathbb C^d$? A proof for all $d$ or a verified finite-dimensional counterexample would answer the question.",
+  "why_open": "Wu, Section VI.2, Conjecture 2 (2026), writes, “We conjecture that the bound (27) extends to projectors of any rank in every dimension.” Theorem 10 proves the bound for rank-one qutrit pentagons, with equality at the symmetric optimum. The text following Conjecture 2 also covers direct sums of those pentagons. Theorem 1 identifies the binary total-variation order score as one quarter of the commutator norm of the corresponding ±1 observables. Substituting $2P-I$ and $2Q-I$ gives the projector commutator norm used here.",
+  "references": [
+    "https://arxiv.org/html/2611.24604v1#S6.SS2",
+    "https://arxiv.org/html/2611.24604v1#S2.SS3"
+  ],
+  "fields": [
+    "Quantum Mechanics",
+    "Quantum Information"
+  ],
+  "verify": "lean",
+  "verify_note": "Lean 4 with pinned Mathlib can express the five matrix projection and orthogonality constraints, the Euclidean operator norm, and the largest eigenvalue bound through expectations over all unit vectors. A proof or disproof can be checked against the reviewed statement.",
+  "authors": [
+    "Shengjun Wu"
+  ],
+  "year": 2026,
+  "proposer": "rpinho"
+}
