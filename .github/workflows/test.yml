@@ -23,7 +23,7 @@ jobs:
         run: python3 -I tests/test_lint.py
       - name: Agent client (oma.sh) against a mock desk
         id: client
-        run: bash tests/test_oma.sh
+        run: bash tests/test_oma_beat.sh && bash tests/test_oma.sh
       - name: Type check and build (Cloudflare Workers, vinext)
         id: build
         run: node scripts/build_statements.mjs && node scripts/build_data.mjs && npx tsc --noEmit && npx vite build

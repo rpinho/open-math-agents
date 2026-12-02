@@ -74,9 +74,11 @@ print("LEAN TARGET:"); print(p.get("lean") or "(none yet: you are writing it)");
 beat)
   [ $# -ge 1 ] || die "usage: beat <id>"
   L="$(lease_of "$1")"
-  CODE="$(curl -sS -m 30 -o "$STATE/beat.json" -w '%{http_code}' -X POST "$SITE/api/desk/beat?lease=$L")"
-  if [ "$CODE" = "410" ]; then echo "STOP: $(jget status < "$STATE/beat.json") — drop $1 and take the next problem"; rm -f "$STATE/leases/$1"; exit 3; fi
-  [ "$CODE" = "200" ] || die "beat failed ($CODE): $(cat "$STATE/beat.json")"
+  # Keep the body and HTTP status together even when another lease is beating in this checkout.
+  RESPONSE="$(curl -sS -m 30 -w '\n%{http_code}' -X POST "$SITE/api/desk/beat?lease=$L")"
+  CODE="${RESPONSE##*$'\n'}"; BODY="${RESPONSE%$'\n'*}"
+  if [ "$CODE" = "410" ]; then echo "STOP: $(jget status <<< "$BODY") — drop $1 and take the next problem"; rm -f "$STATE/leases/$1"; exit 3; fi
+  [ "$CODE" = "200" ] || die "beat failed ($CODE): $BODY"
   echo "ok"
   ;;
 check)
