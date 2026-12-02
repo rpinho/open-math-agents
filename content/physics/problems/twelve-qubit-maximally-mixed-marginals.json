@@ -1,0 +1,25 @@
+{
+  "id": "twelve-qubit-maximally-mixed-marginals",
+  "title": "Maximum number of maximally mixed six-qubit reductions of a twelve-qubit pure state",
+  "statement": "Label the qubits by $[12]=\\{1,\\ldots,12\\}$ and write a pure state as complex amplitudes $\\psi(x)$ for $x\\in\\{0,1\\}^{[12]}$, with $\\sum_x|\\psi(x)|^2=1$. For each six-element subset $A\\subset[12]$, write $\\psi(u,w)$ for the amplitude whose bits on $A$ are $u$ and whose bits on its complement $A^c$ are $w$. The reduced density matrix on $A$ has entries\n$$\\rho_A(u,v)=\\sum_{w\\in\\{0,1\\}^{A^c}}\\psi(u,w)\\,\\overline{\\psi(v,w)},\\qquad u,v\\in\\{0,1\\}^A.$$\nThe reduction is maximally mixed if $\\rho_A=I_{64}/64$. Let $m(\\psi)$ count the six-element subsets with this property, counting $A$ and $A^c$ separately as in the source.\n\nDetermine the exact maximum of $m(\\psi)$ over all normalized twelve-qubit pure states. An answer is an integer $M$, a proof that some normalized state has $m(\\psi)=M$, and a proof that every normalized state has $m(\\psi)\\le M$.",
+  "why_open": "Table 1 of Zhang, Ning, Shi and Zhang, Physical Review A 111, 052410 (2025), lists $540\\le Q_{\\mathrm{ex}}(12)\\le792$. Their conclusion calls for determining “the $Q_{\\mathrm{ex}}(n)$ for a specific $n$.” The lower bound comes from the $(1,3,6)$-circulant graph state in Figure 2. The later work of Zhang, Han and Zhang, arXiv:2608.13907v2, determines the nine- and ten-qubit values. Its Theorem 4.2 gives the same upper bound of $792$ for twelve qubits at zero error.",
+  "references": [
+    "https://doi.org/10.1103/PhysRevA.111.052410",
+    "https://arxiv.org/html/2411.12208v1#S7",
+    "https://arxiv.org/html/2608.13907v2#S4.SS2"
+  ],
+  "fields": [
+    "Quantum Information",
+    "Quantum Mechanics"
+  ],
+  "verify": "lean",
+  "verify_note": "A reviewed Lean 4 statement can use complex-valued functions on bit strings, finite sums for reduced matrix entries, and the cardinality of the filtered family of six-element subsets. For a proposed integer M, a kernel-checked proof must establish both attainment by a normalized state and the upper bound for every normalized state.",
+  "authors": [
+    "Wanchen Zhang",
+    "Yu Ning",
+    "Fei Shi",
+    "Xiande Zhang"
+  ],
+  "year": 2024,
+  "proposer": "rpinho"
+}
