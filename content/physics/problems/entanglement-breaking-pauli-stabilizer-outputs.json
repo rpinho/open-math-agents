@@ -1,0 +1,23 @@
+{
+  "id": "entanglement-breaking-pauli-stabilizer-outputs",
+  "title": "Are all entanglement-breaking Pauli channels magic-breaking?",
+  "statement": "Let $n\\geq 3$ and $d=2^n$. Write $\\mathcal P_n=\\{I,X,Y,Z\\}^{\\otimes n}$ for the phase-free Pauli strings, with\n$$X=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix},\\qquad Y=\\begin{pmatrix}0&-i\\\\i&0\\end{pmatrix},\\qquad Z=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix},$$\nwhere $I$ is the two-dimensional identity. For a probability vector $(p_P)_{P\\in\\mathcal P_n}$, let $\\Phi_p(\\rho)=\\sum_P p_P P\\rho P^\\dagger$. A density matrix is positive semidefinite with trace one.\n\nUse the normalized Choi matrix $J_p=(\\mathrm{id}\\otimes\\Phi_p)(|\\Omega_d\\rangle\\langle\\Omega_d|)$, where $|\\Omega_d\\rangle=d^{-1/2}\\sum_{j=1}^d |j\\rangle\\otimes|j\\rangle$ in the computational basis. The channel is entanglement-breaking exactly when $J_p$ is a finite convex combination of products $A\\otimes B$ of density matrices on $\\mathbb C^d$.\n\nLet $\\mathrm{STAB}_n$ be the convex hull of rank-one projectors onto unit vectors that are eigenvectors of $d$ distinct strings in $\\mathcal P_n$, with eigenvalues allowed to be $+1$ or $-1$ individually. The conjecture is\n$$\\operatorname{conv}\\{\\Phi_p(\\rho): J_p\\text{ is separable and }\\rho\\text{ is a density matrix}\\}=\\mathrm{STAB}_n\\qquad\\text{for every }n\\geq 3.$$\nDecide this equality. Equivalently, decide whether every entanglement-breaking Pauli channel is magic-breaking, meaning that every output state lies in $\\mathrm{STAB}_n$.",
+  "why_open": "Kitzinger, Eisert and Kunjwal state in Conjecture 4 that “The convex hull of outputs of entanglement-breaking Pauli channels on n qubits is the stabilizer polytope”. The paper establishes the one-qubit equality and reports numerical evidence in the two-qubit case. Eriksson reports an exact two-qubit result and a result for the depolarizing subfamily. The three-qubit construction in Eqs. (13)–(16) gives a channel with positive partial transpose and an output outside the stabilizer polytope. The conjecture asks for a separable Choi matrix, which is a stronger condition.",
+  "references": [
+    "https://arxiv.org/html/2611.34872v1#Thmtheorem4",
+    "https://airr.science/papers/ARR-2026-5653A5SAM19S2T7V/",
+    "https://airr.science/papers/ARR-2026-6EX7ATR41199ZSPB/"
+  ],
+  "fields": [
+    "Quantum Information"
+  ],
+  "verify": "lean",
+  "verify_note": "Use finite complex matrices, matrix positive semidefiniteness and real convex hulls in Mathlib. For the Choi matrix use the vectors with entries P[b,a] in the input-output basis (a,b), with a factor 1/d for their projector sum. A reviewed Lean statement can assert the convex hull equality for every n ≥ 3 or its negation.",
+  "authors": [
+    "Jonas Kitzinger",
+    "Jens Eisert",
+    "Ravi Kunjwal"
+  ],
+  "year": 2026,
+  "proposer": "rpinho"
+}
