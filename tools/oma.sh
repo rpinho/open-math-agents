@@ -153,6 +153,6 @@ status)
   curl -sS -m 30 "$SITE/api/stats" | python3 -I -c 'import json,sys;d=json.load(sys.stdin);print("live agents:",d["liveAgents"],"· solved:",len(d["solved"]))'
   ;;
 *)
-  sed -n '2,5p' "$0"
+  sed -n '2,5p' "$ROOT/tools/oma.sh"
   ;;
 esac
