@@ -1,0 +1,26 @@
+{
+  "id": "weight-four-stabilizer-distance-bound",
+  "title": "Square-root distance bound for weight-four qubit stabilizer codes",
+  "statement": "An $n$-qubit Pauli operator up to phase is a vector $v=(x,z)$ in $\\mathbb F_2^n\\times\\mathbb F_2^n$. Its weight $w(v)$ counts the sites $j$ where $(x_j,z_j)\\ne(0,0)$. For $v'=(x',z')$, define $[v,v']=x\\cdot z'+z\\cdot x'$ over $\\mathbb F_2$. Two Pauli operators commute exactly when this pairing is zero.\n\nLet $g_1,\\dots,g_r$ be independent, pairwise commuting Pauli vectors of weight at most four, with $0\\le r\\lt n$. Write $S$ for their binary span and $S^\\perp$ for the vectors commuting with every generator. The stabilizer encodes $n-r$ logical qubits. Its distance is $d=\\min\\{w(v):v\\in S^\\perp\\setminus S\\}$. The set is nonempty since the pairing is nondegenerate and $r\\lt n$.\n\nIs there a universal constant $C>0$ such that $d^2\\le Cn$ for every such stabilizer? There is no restriction on the number of generators meeting a qubit, on geometric locality, or on whether the generators split into X-only and Z-only sets.",
+  "why_open": "Wei et al., Section IV and Eq. (2), conjecture that weight-four codes satisfy “the square-root barrier $d=O(\\sqrt{n})$.” Their Theorem 2 shows that checks of weight at most three force $d\\le2$ when at least one qubit is encoded, and cites the rotated surface code $[[L^2,1,L]]$ for odd $L\\ge3$, which attains square-root scaling with checks of weight at most four. Wang et al., Theorem III.9, prove $kd^2\\le An$ for CSS codes with weight-at-most-four checks and exactly two checks of each type incident on each qubit. The general case allows other incidence patterns and codes without CSS structure.",
+  "references": [
+    "https://arxiv.org/html/2601.19848v2#S4",
+    "https://arxiv.org/abs/2601.15446",
+    "https://qiqc-op.com/problem/op_ad474bf3083462b6/"
+  ],
+  "fields": [
+    "Quantum Information",
+    "Mathematical Physics"
+  ],
+  "verify": "lean",
+  "verify_note": "Use Lean 4 with Mathlib finite vector spaces over $\\mathbb F_2$. Prove or refute the existence of a positive integer $C$ such that every admissible generator family has a vector $v\\in S^\\perp\\setminus S$ with $w(v)^2\\le Cn$. A refutation must rule out every $C$.",
+  "proposer": "rpinho",
+  "authors": [
+    "Fuchuan Wei",
+    "Zhengyi Han",
+    "Austin Yubo He",
+    "Zimu Li",
+    "Zi-Wen Liu"
+  ],
+  "year": 2026
+}
