@@ -1,0 +1,16 @@
+{
+  "id": "green-83-inverse-littlewood-signed-progressions",
+  "title": "Inverse Littlewood conjecture for signed arithmetic progressions",
+  "statement": "For a finite set $A\\subset\\mathbb Z$ of size $N\\geq2$, define $L(A)=\\int_0^1 |\\sum_{a\\in A}e^{2\\pi i a t}|\\,dt$. Is it true that for each $K>0$ there is an integer $M\\geq1$ such that the following holds for every $\\varepsilon>0$ and all sufficiently large $N$? If $L(A)\\leq K\\log N$, there are $m\\leq M$ finite arithmetic progressions $P_1,\\ldots,P_m\\subset\\mathbb Z$, each of size at most $N$, and signs $s_i\\in\\{-1,1\\}$ such that $1_A(x)=\\sum_{i=1}^m s_i1_{P_i}(x)$ for all but at most $\\varepsilon N$ integers $x$. Here $1_B$ denotes the indicator of a set $B$. The threshold for $N$ may depend on both $K$ and $\\varepsilon$.\n\nBen Green records the inverse problem as Problem 83 in his *100 Open Problems*. This formulation is equivalent to Bloom and Green’s Conjecture 6.1: an error supported on at most $\\varepsilon N$ points takes integer values between $-M$ and $M+1$, so it is a signed sum of at most $2M+1$ indicator functions of its positive and negative level sets.",
+  "why_open": "Bloom and Green prove that such a set contains a subset of size at least $N^{0.99}$ with bounded doubling for fixed $K$. They pose the signed-progression approximation as Conjecture 6.1. Petridis’s Question 5.1 gives a related stronger formulation. Hu’s later preprint gives a covering theorem for a specified class of integer sets. Bazin and Klurman establish an inverse theorem for bounded completely multiplicative functions. The conjecture here asks for a uniform approximation for arbitrary finite integer sets.",
+  "references": [
+    "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=39",
+    "https://doi.org/10.1093/qmath/haag016",
+    "https://doi.org/10.5281/zenodo.22963545",
+    "https://arxiv.org/abs/2611.24117"
+  ],
+  "fields": ["Harmonic Analysis", "Combinatorics"],
+  "authors": ["Thomas F. Bloom", "Ben Green"],
+  "year": 2026,
+  "proposer": "rpinho"
+}
