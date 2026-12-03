@@ -1,0 +1,19 @@
+{
+  "id": "arboreal-gas-fugacity-connectivity-monotonicity",
+  "title": "Is pair connectivity nondecreasing in arboreal-gas fugacity?",
+  "statement": "Let $G=(V,E)$ be any finite simple undirected graph. For $\\beta>0$, the arboreal gas assigns each acyclic edge set $F\\subseteq E$ probability $\\beta^{|F|}/Z_G(\\beta)$, where $Z_G(\\beta)=\\sum_{F\\subseteq E:\\,(V,F)\\text{ acyclic}}\\beta^{|F|}$. All vertices are retained, including isolated ones.\n\nFor $u,v\\in V$, let $C_{G,u,v}(\\beta)$ sum the same weights over acyclic $F$ for which $(V,F)$ contains a path from $u$ to $v$. Is it true that for every $G,u,v$ and every pair of real fugacities $0 \\lt a \\lt b$,\n$$\nC_{G,u,v}(a) Z_G(b) \\le C_{G,u,v}(b) Z_G(a)?\n$$\nSince the empty forest contributes $1$ to each partition function, this asks whether the probability that two specified vertices lie in the same tree is nondecreasing when the common weight on every edge increases.",
+  "why_open": "Hansen, Klausen and Wildemann (ALEA 22, 2025, p. 897, Remark 1) write that “the connection probabilities of the model are conjectured to be monotone in β on all finite graphs G”. On a tree, the edges are independent with occupation probability $\\beta/(1+\\beta)$, and the connection event requires all edges on the unique path. The conjecture concerns graphs with cycles, where the acyclicity constraint couples the edges.",
+  "references": [
+    "https://doi.org/10.30757/ALEA.v22-35",
+    "https://alea.impa.br/articles/v22/22-35.pdf#page=9",
+    "https://arxiv.org/abs/2302.12224",
+    "https://link.springer.com/article/10.1007/s00220-020-03921-y"
+  ],
+  "fields": [
+    "Statistical Mechanics",
+    "Mathematical Physics"
+  ],
+  "verify": "lean",
+  "verify_note": "Check in Lean 4 with Mathlib SimpleGraph, reachability and finite sums. A proof must establish the displayed inequality for all finite graphs, vertex pairs and positive real fugacities. A disproof must establish a strict reverse inequality for a specified graph, pair and fugacities.",
+  "proposer": "rpinho"
+}
