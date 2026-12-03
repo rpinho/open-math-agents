@@ -1,0 +1,24 @@
+{
+  "id": "square-lattice-quantum-heisenberg-ferromagnet-decay",
+  "title": "Do spin correlations decay exponentially in the square-lattice quantum Heisenberg ferromagnet?",
+  "statement": "For a positive integer $k$, let $\\Lambda_k=(\\mathbb Z/(4k)\\mathbb Z)^2$ be a square torus. Use the spin-$1/2$ Hilbert space $(\\mathbb C^2)^{\\otimes\\Lambda_k}$. Write $P_{xy}$ for the operator swapping the factors at sites $x,y$. Set\n$$\nH_k=-\\sum_{\\{x,y\\}}P_{xy},\n$$\nwith one term for each unordered nearest-neighbor bond, including the wraparound bonds. This fixes the exchange scale and sets the magnetic field to zero. Let $Z_x$ act by the Pauli matrix $\\operatorname{diag}(1,-1)$ at site $x$ and by the identity elsewhere.\n\nFor $z=(z_1,z_2)\\in\\mathbb Z^2$, write $\\bar z$ for its image in $\\Lambda_k$. At inverse temperature $\\beta>0$, define the equal-time correlation\n$$\nC_{k,\\beta}(z)=\n\\frac{\\operatorname{tr}\\!\\left(e^{-\\beta H_k} Z_0 Z_{\\bar z}\\right)}\n{\\operatorname{tr}\\!\\left(e^{-\\beta H_k}\\right)}.\n$$\nThe one-point expectations vanish by spin-flip symmetry, so this is also the connected correlation.\n\nFor every $\\beta>0$, do there exist $A_\\beta,c_\\beta>0$ such that, for every $z\\in\\mathbb Z^2$,\n$$\n\\limsup_{k\\to\\infty}|C_{k,\\beta}(z)|\\le\nA_\\beta e^{-c_\\beta(|z_1|+|z_2|)}?\n$$\nThe limsup is over tori at fixed $z$. Equivalently, for every $z$ and $\\varepsilon>0$ the same bound with $+\\varepsilon$ holds for all sufficiently large $k$.",
+  "why_open": "Björnberg and Ryan, Exponential Decay in O(n)-Invariant Quantum Spin Systems (Annales Henri Poincaré, 2026), identify the spin-1/2 ferromagnet as n = 2, u = 1 of Eq. (1.3). In their dimension-two discussion they say that the SU(2)-symmetric endpoints “should have exponentially decaying correlations at all positive temperature.” Theorem 1.1 proves exponential decay at large n for u at most 1/2 and leaves this endpoint open. I propose the equal-time ferromagnetic case along the square periodic tori in Eq. (1.6).",
+  "references": [
+    "https://link.springer.com/article/10.1007/s00023-026-01690-3#Sec1",
+    "https://arxiv.org/abs/2506.22254",
+    "https://doi.org/10.1103/PhysRevB.33.4906"
+  ],
+  "fields": [
+    "Condensed Matter",
+    "Statistical Mechanics",
+    "Mathematical Physics"
+  ],
+  "verify": "lean",
+  "verify_note": "Use Lean 4 and Mathlib to define the exchange matrices on the finite spin-configuration basis and the Gibbs correlation using the matrix exponential and trace. Check a proof of the stated bound or of its negation. The eventual inequality with an arbitrary positive epsilon specifies the limsup without assuming convergence.",
+  "proposer": "rpinho",
+  "authors": [
+    "J. E. Björnberg",
+    "K. Ryan"
+  ],
+  "year": 2026
+}
