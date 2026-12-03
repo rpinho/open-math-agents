@@ -1,0 +1,27 @@
+{
+  "id": "one-bit-simulation-partially-entangled-qubits",
+  "title": "Can one classical bit reproduce projective correlations of partially entangled qubits?",
+  "statement": "Let $1/2 \\lt p \\lt 1$ and $|\\psi_p\\rangle=\\sqrt p\\,|00\\rangle+\\sqrt{1-p}\\,|11\\rangle$. Let $u_1,\\dots,u_m$ and $v_1,\\dots,v_n$ be any two nonempty finite lists of unit vectors in $\\mathbb R^3$. These are Alice's and Bob's measurement directions. Write $r=2p-1$ and $t=2\\sqrt{p(1-p)}$. For outcome signs $a,b\\in\\{-1,1\\}$, the Pauli projective measurements of $|\\psi_p\\rangle$ give\n$$\nP_p(a,b\\mid x,y)=\\frac{1+a r u_{x,3}+b r v_{y,3}\n+ab\\big[u_{x,3}v_{y,3}+t(u_{x,1}v_{y,1}-u_{x,2}v_{y,2})\\big]}{4}.\n$$\n\nA deterministic classical strategy $s$ consists of an outcome $A_s(x)\\in\\{-1,1\\}$ and message $M_s(x)\\in\\{0,1\\}$ for each Alice setting, and an outcome $B_s(y,c)\\in\\{-1,1\\}$ for each Bob setting and received bit $c$. The shared randomness chooses $s$ with weights $w_s\\geq 0$ summing to one, independently of the settings. The strategy produces both outcomes on every run.\n\nFor every $p$ and both finite lists of directions as above, do such weights exist with\n$$\nP_p(a,b\\mid x,y)=\\sum_s w_s\\,\\mathbf 1\\{a=A_s(x),\\ b=B_s(y,M_s(x))\\}\n$$\nfor all settings and outcome signs? A counterexample consists of one $p$ and two finite lists whose probability table lies outside this convex hull.",
+  "why_open": "Sidajaya, Lim, Yu and Scarani (Quantum 7, 1150, 2023, Sections 1 and 3.1) write, “But the simulation of those states in LHV+1 remained open.” They report approximate protocols and give the finite one-bit polytope. Renner and Quintino prove exact one-bit simulation for weakly entangled pairs (approximately p ≥ 0.835), and exact one-trit simulation for every p. The QIQCOP Zoo records the surviving one-bit question. I propose its finite-setting formulation.",
+  "references": [
+    "https://doi.org/10.22331/q-2023-10-24-1150",
+    "https://arxiv.org/html/2305.19935v5#S1",
+    "https://doi.org/10.22331/q-2023-10-24-1149",
+    "https://qiqc-op.com/problem/op_64db785888803dd3/",
+    "https://arxiv.org/abs/2610.32319"
+  ],
+  "fields": [
+    "Quantum Information",
+    "Quantum Mechanics"
+  ],
+  "verify": "lean",
+  "verify_note": "Use Lean 4 and Mathlib to encode outcome signs and messages as Boolean values and the strategy set as a finite product of function types. Check a proof of the stated convex-hull membership for all p and direction lists, or a proof of its negation. A finite counterexample can use a separating linear functional whose value is checked against every deterministic strategy.",
+  "proposer": "rpinho",
+  "authors": [
+    "Peter Sidajaya",
+    "Aloysius Dewen Lim",
+    "Baichu Yu",
+    "Valerio Scarani"
+  ],
+  "year": 2023
+}
