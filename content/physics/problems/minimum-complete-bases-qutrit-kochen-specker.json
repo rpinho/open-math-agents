@@ -1,0 +1,21 @@
+{
+  "id": "minimum-complete-bases-qutrit-kochen-specker",
+  "title": "Minimum number of complete bases in a qutrit Kochen–Specker set",
+  "statement": "Let $S$ be a finite set of rank-one orthogonal projectors on $\\mathbb{C}^3$. Equivalently, each $P\\in S$ is a $3\\times3$ complex matrix satisfying $P^*=P$, $P^2=P$ and $\\operatorname{tr}P=1$. Two distinct projectors are orthogonal when $PQ=0$. Let $\\mathcal B(S)$ be the set of all unordered three-element subsets $T\\subseteq S$ with $\\sum_{P\\in T}P=I_3$.\n\nA coloring is a subset $C\\subseteq S$ such that no two members of $C$ are orthogonal and $|T\\cap C|=1$ for every $T\\in\\mathcal B(S)$. The exclusion applies to every orthogonal pair in $S$, including pairs that are contained in no complete basis in $S$.\n\nIf $S$ admits no such coloring, must $|\\mathcal B(S)|\\ge14$?",
+  "why_open": "Cabello, “Simplest Kochen–Specker Set,” Phys. Rev. Lett. 135, 190203 (2025), gives a 33-ray example with 14 complete bases (Fig. 1 and Table 1). The conclusion says the evidence “may indicate that we are already at the true natural limit. We are actively working to prove this conjecture.” I propose the bound on the number of complete bases.",
+  "references": [
+    "https://doi.org/10.1103/fx9d-488z",
+    "https://arxiv.org/html/2508.07335v3"
+  ],
+  "fields": [
+    "Quantum Mechanics",
+    "Quantum Information"
+  ],
+  "verify": "lean",
+  "verify_note": "Use Lean 4 and Mathlib with finite sets of complex 3-by-3 matrices. Count complete bases by filtering the three-element subsets by their sum. Check the universal lower bound, or check a counterexample with at most 13 complete bases and a proof that every coloring fails.",
+  "proposer": "rpinho",
+  "authors": [
+    "Adán Cabello"
+  ],
+  "year": 2025
+}
