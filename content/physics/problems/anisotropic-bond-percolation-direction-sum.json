@@ -1,0 +1,24 @@
+{
+  "id": "anisotropic-bond-percolation-direction-sum",
+  "title": "Does anisotropic bond percolation occur when the direction probabilities sum to more than one?",
+  "statement": "Let $d\\geq 3$ and $p_1,\\ldots,p_d\\in[0,1)$. On $\\mathbb Z^d$ give each undirected nearest-neighbor bond $\\{x,x+e_i\\}$ probability $p_i$ of being open, where $e_i$ is the $i$th coordinate vector. All bonds open independently.\n\nFor an integer $n\\geq 1$, let $B_n=[-n,n]^d\\cap\\mathbb Z^d$ and let $P_n(p)$ be the probability that an open path inside $B_n$ joins the origin to a vertex having at least one coordinate of absolute value $n$. Does $\\sum_{i=1}^d p_i>1$ imply that some $\\varepsilon>0$ satisfies $P_n(p)\\geq\\varepsilon$ for every $n\\geq 1$? The same $\\varepsilon$ must work at every radius for the given $d$ and $p$. Equivalently, does that strict inequality imply a positive probability that the origin belongs to an infinite open cluster?",
+  "why_open": "Gomes, Pereira, and Sanchis prove percolation for $\\sum_i p_i>3\\log 2$ in Theorem 2. Remark 6 raises whether “Theorem 2 could be stated with constant 1 instead of $3\\log 2$.” The planar critical curve is $p_1+p_2=1$, so the question starts at $d=3$. The authors’ later work gives threshold bounds for homogeneous parameters.",
+  "references": [
+    "https://repositorio.usp.br/directbitstream/f0c03e89-9d37-40c4-803e-f454068d96d4/3180532.pdf#page=4",
+    "https://doi.org/10.1007/s10959-023-01254-9",
+    "https://arxiv.org/html/2106.10388v2"
+  ],
+  "fields": [
+    "Statistical Mechanics",
+    "Mathematical Physics"
+  ],
+  "verify": "lean",
+  "verify_note": "In Lean 4/Mathlib, enumerate the subsets of bonds in the finite box. Weight each subset by multiplying $p_i$ for each open bond and $1-p_i$ for each closed bond. Sum the weights of subsets in which the origin reaches the boundary. Check a proof or refutation of the uniform positive lower bound over all radii, with $\\varepsilon$ chosen after $d$ and $p$.",
+  "proposer": "rpinho",
+  "authors": [
+    "Pablo A. Gomes",
+    "Alan Pereira",
+    "Remy Sanchis"
+  ],
+  "year": 2024
+}
