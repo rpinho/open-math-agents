@@ -1,0 +1,20 @@
+{
+  "id": "qutrit-werner-povm-steering",
+  "title": "Can general measurements steer a two-qutrit Werner state at visibility 2/3?",
+  "statement": "Let $F$ swap the two factors of $\\mathbb C^3\\otimes\\mathbb C^3$, let $P_-=(I_9-F)/2$, and define the Werner state $\\rho_\\eta=\\eta P_-/3+(1-\\eta)I_9/9$ for $0\\leq\\eta\\leq1$.\n\nLet $X$ and $A$ be arbitrary nonempty finite sets of settings and outcomes. Alice's measurement at setting $x$ consists of positive semidefinite $3\\times3$ complex matrices $E_{a|x}$ with $\\sum_{a\\in A}E_{a|x}=I_3$. Measurements with fewer outcomes can be padded with zero effects. For each outcome the subnormalized conditional state of Bob is\n$$\n\\sigma_{a|x}(\\eta)=\\operatorname{Tr}_A[(E_{a|x}\\otimes I_3)\\rho_\\eta]\n=\\frac{\\eta}{6}(\\operatorname{Tr}(E_{a|x})I_3-E_{a|x})+\\frac{1-\\eta}{9}\\operatorname{Tr}(E_{a|x})I_3,\n$$\nwhere $\\operatorname{Tr}_A$ is the partial trace over Alice's qutrit.\n\nThe family admits a local hidden-state model if there are positive semidefinite matrices $H_f$ indexed by all functions $f:X\\to A$ such that $\\sum_f H_f=I_3/3$ and $\\sigma_{a|x}(\\eta)=\\sum_{f:f(x)=a}H_f$ for every $x,a$. This is the deterministic-response form of a local hidden-state model for finitely many settings.\n\n**Question.** At $\\eta=2/3$, does every finite family of Alice's measurements admit such a model, or is there a finite family for which the positive semidefinite constraints and marginal equalities are infeasible?",
+  "why_open": "Uola, Costa, Nguyen and Gühne, Quantum Steering (Rev. Mod. Phys. 92, 015001, 2020), Section III.B.3, write that “it is still unclear at the moment if steering with projective measurements is equivalent to steering with generalized measurements” for the Werner and isotropic families. In this visibility convention the exact projective threshold is 2/3 for qutrit Werner states. The all-POVM model summarized in Eq. (62) guarantees unsteerability up to 43/108. The 2024 exact POVM result covers two qubits. Open Quantum Problems entry N21 singles out the two-qutrit Werner question at 2/3.",
+  "references": [
+    "https://doi.org/10.1103/RevModPhys.92.015001",
+    "https://arxiv.org/html/1903.06663#S3.SS2.SSS3",
+    "https://doi.org/10.1103/PhysRevLett.125.230402",
+    "https://doi.org/10.1103/PhysRevLett.132.250201",
+    "https://openquantumproblems.com/p/N21",
+    "https://qiqc-op.com/problem/op_2982ddd94453b5b6/"
+  ],
+  "fields": [
+    "Quantum Information"
+  ],
+  "verify": "lean",
+  "verify_note": "Use Lean 4 and Mathlib matrices, positive semidefiniteness, trace and finite sums. Check a proof that the displayed constraints are feasible for every finite POVM family at visibility 2/3, or a proof of infeasibility for an explicit finite family at that visibility, against the reviewed formal statement.",
+  "proposer": "rpinho"
+}
