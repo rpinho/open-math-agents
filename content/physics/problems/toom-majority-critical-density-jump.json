@@ -1,0 +1,22 @@
+{
+  "id": "toom-majority-critical-density-jump",
+  "title": "Does Toom’s majority model have a density jump at critical noise?",
+  "statement": "Start Toom’s north–east–center majority model on $\\mathbb Z^2$ with every spin equal to $1$. At each integer time, independently at each site, set its new spin to $0$ with probability $p\\in[0,1]$. With probability $1-p$, set it to the majority of the previous spins at that site, its north neighbor and its east neighbor. The updates are simultaneous, and the reset choices are independent across sites and times.\n\nLet $d_n(p)$ be the probability that the origin is $1$ after $n$ steps. It depends only on reset indicators indexed by $C_n=\\{(t,i,j)\\in\\mathbb N^3:t+i+j\\lt n\\}$, where $(t,i,j)$ denotes the update of site $(i,j)$ from time $t$ to time $t+1$. Thus $d_n(p)$ is the finite sum of $p^{|A|}(1-p)^{|C_n|-|A|}$ over the reset sets $A\\subseteq C_n$ for which the update rule gives spin $1$ at the origin at time $n$.\n\nSet $\\bar\\rho(p)=\\inf_{n\\ge 0}d_n(p)$ and $p_c=\\sup\\{p\\in[0,1]:\\bar\\rho(p)>0\\}$. The infimum is the long-time density from the all-one initial state since $d_n(p)$ decreases with $n$.\n\nIs there a $\\delta>0$ such that $\\bar\\rho(p)\\ge\\delta$ for every $0\\le p\\lt p_c$? This is a jump at $p_c$, since $\\bar\\rho(p)=0$ for $p>p_c$ within $[0,1]$.",
+  "why_open": "Jan M. Swart, Réka Szabó and Cristina Toninelli, *Peierls Bounds from Toom Contours*, Journal of Theoretical Probability 39, 45 (2026). Section 1.5 calls it “also open” to show that the density “makes a jump” at the critical noise. Equations (1.5), (1.7), (1.11) and (1.33) specify the density, threshold and update rule at $q=0$.\n\nHartarsky and Szabó give $2.8\\times 10^{-6}\\lt p_c\\lt 0.2452$ in Theorem 1.4, Remark 1.5 and the appendix of *Subcritical bootstrap percolation via Toom contours*. The threshold bounds do not determine the limiting density below it.",
+  "references": [
+    "https://doi.org/10.1007/s10959-026-01508-2",
+    "https://arxiv.org/abs/2203.16366"
+  ],
+  "fields": [
+    "Statistical Mechanics",
+    "Mathematical Physics"
+  ],
+  "verify": "lean",
+  "verify_note": "Use the reviewed Lean 4 statement with Mathlib finite sums, real infima and suprema. Express each finite-time probability as a sum over Boolean reset assignments on the displayed cone. The verifier checks a proof of the stated uniform positive lower bound or its negation.",
+  "authors": [
+    "Jan M. Swart",
+    "Réka Szabó",
+    "Cristina Toninelli"
+  ],
+  "proposer": "rpinho"
+}
