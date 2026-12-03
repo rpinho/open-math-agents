@@ -1,0 +1,17 @@
+{
+  "id": "minimum-potts-internal-energy-five-regular",
+  "title": "Minimum antiferromagnetic Potts internal energy on 5-regular graphs",
+  "statement": "Let $G=(V,E)$ be a nonempty finite simple undirected graph in which every vertex has degree $5$. Fix an integer $q\\ge 6$ and a real edge weight $t\\in(0,1)$. For a spin assignment $\\sigma:V\\to\\{1,\\ldots,q\\}$, let $m_G(\\sigma)$ count each edge whose endpoints have equal spins once. Give $\\sigma$ weight $t^{m_G(\\sigma)}$, and write $Z_G(q,t)=\\sum_{\\sigma}t^{m_G(\\sigma)}$, with the sum over all assignments.\n\nDefine the internal energy per vertex by\n$$U_G(q,t)=\\frac{\\sum_{\\sigma}m_G(\\sigma)t^{m_G(\\sigma)}}{|V|Z_G(q,t)}.$$\nIs $U_{K_{5,5}}(q,t)\\le U_G(q,t)$ for every such $G,q,t$? Here $K_{5,5}$ has two parts of five vertices each and exactly the edges between the parts.",
+  "why_open": "Ewan Davies, *Counting Proper Colourings in 4-Regular Graphs via the Potts Model*, Electronic Journal of Combinatorics 25(4), P4.7 (2018), §4, Conjecture 4, https://arxiv.org/html/1801.07547#S4: “it is open for $d\\geq 5$.” I propose the $d=5$, $q\\ge 6$ internal-energy inequality stated there as a consequence of the linear-programming conjecture. The paper's inverse temperature $\\beta>0$ corresponds to $t=e^{-\\beta}$.\n\nThe cited paper proves the degree-four inequality for $q\\ge 5$ (Theorem 1). Davies, Jenssen, Perkins and Roberts prove the cubic case and state the general energy bounds in Conjecture 1. https://arxiv.org/html/1610.08496v3#S1",
+  "references": [
+    "https://arxiv.org/html/1801.07547#S4",
+    "https://arxiv.org/html/1610.08496v3#S1"
+  ],
+  "fields": [
+    "Statistical Mechanics",
+    "Mathematical Physics"
+  ],
+  "verify": "lean",
+  "verify_note": "In Lean 4 with Mathlib, enumerate spin assignments to Fin n and count each unordered edge once. Prove the displayed inequality for all admissible inputs or prove a strict reverse inequality for an admissible input.",
+  "proposer": "rpinho"
+}
