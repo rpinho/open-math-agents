@@ -1,0 +1,21 @@
+{
+  "id": "uniform-boundary-success-in-bond-percolation",
+  "title": "Does bond percolation reach a boundary vertex whose increasing event occurs?",
+  "statement": "Let $G=(V,E)$ be any finite undirected loopless multigraph with distinct edge indices, $o\\in V$, $B\\subseteq V$ and $0 \\lt p \\lt 1$. Open each edge independently with probability $p$. Write $\\omega\\subseteq E$ for the set of open edges and $R(\\omega)\\subseteq B$ for the vertices reachable from $o$ by an open path, allowing the path of length zero.\n\nFor each $\\omega$, choose a probability distribution $q_\\omega$ on subsets $S$ of $B$. A vertex is marked when it belongs to the sampled $S$. For each $b\\in B$, require its conditional mark probability $a_b(\\omega)=\\sum_{S\\ni b}q_\\omega(S)$ to be nondecreasing under inclusion of open edge sets. This allows the marks to be dependent. Use $\\mathbb P$ for the joint law obtained by sampling $\\omega$ and then $S$.\n\nIs it true that for every $0 < \\delta < 1$ there is an $\\varepsilon>0$, independent of the graph, $o$, $B$, $p$ and the distributions $q_\\omega$, such that $\\mathbb P(b\\in S)\\ge 1-\\varepsilon$ for all $b\\in B$ implies\n$$\n\\mathbb P(R(\\omega)\\cap S\\ne\\varnothing)\\ge (1-\\delta)\\,\\mathbb P(R(\\omega)\\ne\\varnothing)?\n$$",
+  "why_open": "Lucas Flammant, arXiv:2609.03492v2, Definition 2.1 and Conjecture 2.2, states this question using conditional probabilities of the events assigned to boundary vertices. The introduction says “While the general conjecture remains open, we prove it here for finite planar graphs under a geometric assumption on the origin and the boundary”. Theorem 2.3 treats an embedding with the origin and boundary on the outer face. Jiang, Lang and Sun's later Corollary 1 concerns connection to a common target set.",
+  "references": [
+    "https://arxiv.org/html/2609.03492v2#S2.Thmtheorem2",
+    "https://arxiv.org/html/2610.26419v1#S1"
+  ],
+  "fields": [
+    "Statistical Mechanics",
+    "Mathematical Physics"
+  ],
+  "verify": "lean",
+  "verify_note": "In Lean 4 with Mathlib, use finite vertex and edge index types, finite sets for configurations and marks, and reflexive transitive closure for reachability along open edges. Use the real weight p^|ω|(1−p)^(|E|−|ω|) for each configuration. Compute both probabilities by finite sums. Check a proof of the stated proposition or its negation.",
+  "authors": [
+    "Lucas Flammant"
+  ],
+  "year": 2026,
+  "proposer": "rpinho"
+}
