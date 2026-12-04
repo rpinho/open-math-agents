@@ -1,0 +1,22 @@
+{
+  "id": "penetrable-square-lattice-adsorption",
+  "title": "Does an arbitrarily weak attraction adsorb square-lattice self-avoiding walks to a penetrable line?",
+  "statement": "Let $S_n$ consist of all $n$-step nearest-neighbor walks $\\omega=(\\omega_0,\\ldots,\\omega_n)$ in $\\mathbb Z^2$ with $\\omega_0=(0,0)$ and all vertices distinct. Walks may visit either side of the line $x=0$. Let $m(\\omega)=|\\{i:1\\le i\\le n,\\ (\\omega_i)_1=0\\}|$, where $(\\omega_i)_1$ denotes the first coordinate. Define $Z_n(\\beta)=\\sum_{\\omega\\in S_n}\\exp(\\beta m(\\omega))$ and $F(\\beta)=\\lim_{n\\to\\infty}n^{-1}\\log Z_n(\\beta)$. The fixed contact at the origin is omitted, which leaves the free energy unchanged.\n\nIs $F(\\beta)>F(0)$ for every real $\\beta>0$? The free-energy limits exist and $F(\\beta)=F(0)$ for $\\beta\\le 0$ (Madras, §2.3). The question is whether the critical attraction is exactly zero.",
+  "why_open": "Madras (2017), abstract and §2.3, explicitly calls it “an open problem to prove that the transition occurs at $\\beta=0$” for a penetrable surface. This is the square-lattice self-avoiding-walk case. His Theorem 2.5 establishes the conclusion under a polynomial lower bound on the fraction of bridges with small transverse span. Bradly, Beaton and Owczarek (2024), §6 and Figure 7, report substantial finite-size effects near the predicted critical contact weight $e^\\beta=1$.",
+  "references": [
+    "https://arxiv.org/abs/1606.08393",
+    "https://arxiv.org/html/2407.16228#S6"
+  ],
+  "fields": [
+    "Statistical Mechanics",
+    "Soft Matter & Biophysics",
+    "Mathematical Physics"
+  ],
+  "verify": "lean",
+  "verify_note": "Check a Lean 4 proof or disproof against a reviewed Mathlib statement. Encode walks by finite strings of four step directions, filter by injectivity of the partial-sum positions, count contacts with the line, and state the strict inequality between the limits of the normalized log partition functions. Small-length enumeration checks the encoding.",
+  "authors": [
+    "Neal Madras"
+  ],
+  "year": 2017,
+  "proposer": "rpinho"
+}
