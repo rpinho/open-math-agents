@@ -1,0 +1,21 @@
+{
+  "id": "ising-lee-yang-zero-counts-under-covers",
+  "title": "Do finite graph covers move every ranked Lee–Yang zero of the ferromagnetic Ising model earlier?",
+  "statement": "Let $G$ be a finite connected undirected multigraph with at least one vertex and without loops. Label parallel edges separately. Each edge $e$ has a ferromagnetic coupling $J_e>0$ and weight $b_e=exp(-2J_e)$. For any such weighted graph $X$, including a disconnected one, define the Ising activity polynomial\n$$P_X(z)=sum_{Ssubseteq V(X)}z^{|S|}prod_{eindelta_X(S)} b_e,$$\nwhere $delta_X(S)$ consists of edges with exactly one endpoint in $S$, including each parallel edge separately.\n\nLet $pi:H\to G$ be any finite cover. The vertex map is surjective, the maps on vertices and edges preserve the two endpoints of each edge up to order, and at each vertex $x$ of $H$ the edge map bijects the edges incident to $x$ with those incident to $pi(x)$. Equip each edge $f$ of $H$ with $b_{pi(f)}$.\n\nFor $0\\lt t\\lt pi/2$, let $N_X(t)$ count the roots of $P_X$ on ${e^{2is}:0\\lt sle t}$, with algebraic multiplicity. This counts the zeros of the uniform-imaginary-field partition function in $(0,t]$ because $Z_X(is)=exp(sum_e J_e-is|V(X)|)P_X(e^{2is})$.\n\n**Question (Watanabe, Problem 12.14).** Does $N_H(t)ge N_G(t)$ hold for every such $G$, every finite cover $H\to G$, every choice of positive couplings, and every $0\\lt t\\lt pi/2$? A disproof would exhibit a weighted cover and a cutoff with $N_H(t)\\lt N_G(t)$.",
+  "why_open": "Yusuke Watanabe poses this as Problem 12.14 in arXiv:2612.02542v1 and asks, “does the $k$-th zero of $G$ (with multiplicity) lie at or after the $k$-th zero of $H$?” Section 13.1 reports that no counterexample is known. Examples 13.1 and 13.2 rule out two stronger comparisons: separation between consecutive base zeros, and the inequality $N_H(t)ge mN_G(t)$ for an $m$-sheeted cover. [Unsolved Science #4357](https://github.com/Okidoki9903/unsolved-science/issues/4357) concerns Conjecture 1 in the same paper, which compares the first positive zero. I found no resolution or catalog entry for the comparison at every rank.",
+  "references": [
+    "https://arxiv.org/html/2612.02542v1#S12.Thmtheorem14",
+    "https://arxiv.org/html/2612.02542v1#S13.SS1"
+  ],
+  "fields": [
+    "Statistical Mechanics",
+    "Mathematical Physics"
+  ],
+  "verify": "lean",
+  "verify_note": "Use finite vertex and edge types, incidence bijections and Mathlib's complex polynomial roots multiset. By the Lee–Yang theorem the roots lie on the unit circle, so count roots with positive imaginary part and real part at least $r$ for each $-1\\lt r\\lt 1$. A Lean proof or disproof against the reviewed formal statement must preserve multiplicities and the closed cutoff.",
+  "authors": [
+    "Yusuke Watanabe"
+  ],
+  "year": 2026,
+  "proposer": "rpinho"
+}
