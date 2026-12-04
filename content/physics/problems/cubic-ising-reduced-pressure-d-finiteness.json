@@ -1,0 +1,25 @@
+{
+  "id": "cubic-ising-reduced-pressure-d-finiteness",
+  "title": "Is the isotropic cubic Ising reduced pressure D-finite?",
+  "statement": "Consider the zero-field nearest-neighbor Ising model on the simple cubic lattice with the same ferromagnetic coupling $J>0$ on every bond. Use $z=\\tanh(\\beta J)$, where $\\beta$ is inverse temperature. For positive integers $L$, let $V_L=\\{1,\\ldots,L\\}^3$ and let $E_L$ contain each unordered pair of vertices at lattice distance one. Use free boundaries. Define\n$$D_L(z)=\\sum_{A\\subseteq E_L:,\\deg_A(v)\\text{ even for all }v\\in V_L}z^{|A|}.$$\nLet $F(z)=\\lim_{L\\to\\infty}L^{-3}\\log D_L(z)$ be the coefficientwise thermodynamic limit, with the formal logarithm of the unit-constant series $D_L$. This is the reduced pressure germ at high temperature, with $F(0)=0$.\n\nDoes there exist an integer $r\\ge0$ and polynomials $p_0,\\ldots,p_r\\in\\mathbb C[z]$, at least one nonzero, such that $\\sum_{j=0}^r p_j(z)F^{(j)}(z)=0$ as a formal power series in $z$? Here $F^{(j)}$ is the $j$th formal derivative and $F^{(0)}=F$.",
+  "why_open": "Li, Li, Qi and Sun define the reduced pressure in Eq. (4.1) and write in the abstract, “D-finiteness of the isotropic pressures remains open.” Section 5.2 identifies the remaining question, and Lemma C.1 establishes the coefficientwise limit. Their Theorem 4.4 excludes algebraic differential equations for this pressure through order two. Theorem 4.1 proves non-holonomicity of the partition function per site, which is obtained by exponentiating the pressure and restoring the explicit normalization.",
+  "references": [
+    "https://arxiv.org/html/2612.02396v1#S5.SS2",
+    "https://arxiv.org/html/2612.02396v1#S4.SS1",
+    "https://arxiv.org/html/2611.37518v1#S8"
+  ],
+  "fields": [
+    "Statistical Mechanics",
+    "Mathematical Physics"
+  ],
+  "verify": "lean",
+  "verify_note": "Use Lean 4 and the pinned Mathlib. Form the even-subgraph series by a finite sum over edge subsets. For coefficient n take the formal logarithm truncated at power n and use the coefficientwise limit of the resulting box coefficients divided by L³. State D-finiteness using a finite tuple of complex polynomials, at least one nonzero, and an identity of formal power series using the iterated formal derivative. A kernel-checked proof of the proposition or its negation settles the question.",
+  "authors": [
+    "Jinzheng Li",
+    "Yuqi Li",
+    "Yidi Qi",
+    "Hao-Yu Sun"
+  ],
+  "year": 2026,
+  "proposer": "rpinho"
+}
