@@ -1,0 +1,22 @@
+{
+  "id": "ising-first-lee-yang-zero-under-covers",
+  "title": "Do connected covers move the first Lee–Yang zero of the ferromagnetic Ising model closer to zero?",
+  "statement": "Let $G=(V,E)$ be a finite connected loopless multigraph with at least one vertex. For each edge $e$, choose an ordering $(a_e,b_e)$ of its endpoints and a weight $w_ein(0,1)$. Parallel edges have distinct indices in $E$. For an integer $mge 2$, write $[m]={1,ldots,m}$, and choose a permutation $p_e$ of $[m]$ for each edge. The cover $H$ has vertex set $V\times[m]$. For each $(e,i)in E\times[m]$ it has one edge from $(a_e,i)$ to $(b_e,p_e(i))$ with weight $w_e$. Require $H$ to be connected.\n\nFor a weighted graph $X$ with vertex and edge sets $V_X,E_X$, put\n$$F_X(t)=sum_{sigma:V_X\to{-1,1}}left(prod_{substack{uvin E_X\\sigma(u)\nesigma(v)}}w_{uv}\night)cos!left(tsum_{vin V_X}sigma(v)\night).$$\nHere the product counts edges with multiplicity and an empty product is $1$. With $J_e=-\tfrac12log w_e>0$, this is the Ising partition function at uniform imaginary field $it$, divided by $exp(sum_{ein E_X} J_e)$. Spin reversal cancels its imaginary part.\n\nLet $t_G$ be the least positive real zero of $F_G$, which exists by the Lee–Yang theorem. Must there exist a real $s$ with $0 \\lt s \\lt t_G$ and $F_H(s)=0$ for every choice of $G$, its weights and its connected cover $H$ as above? Equivalently, is the first positive zero of $H$ strictly smaller than $t_G$? To disprove this, give a base graph, weights, and cover satisfying the hypotheses, certify the first positive zero of the base, and prove that the cover has no zero in $(0,t_G)$.",
+  "why_open": "Watanabe's Conjecture 1 asserts $t_Hle t_G$ for finite covers with pulled-back positive couplings, with equality only for trivial covers. Section 1.4 states: “The first open cases are the three-sheeted covers, already the cyclic ones, of such graphs at intermediate couplings.” Theorems A–C and E cover, among other cases, towers of two-sheeted covers, base cycle rank at most four, $t_Ggepi/4$, and explicit strong- and weak-coupling ranges.\n\nThe proposed connected-cover formulation captures the strict part of Conjecture 1. For disconnected covers the partition function factors over components, so the first zero is the smallest of the component first zeros. One-sheeted components are copies of the base.",
+  "references": [
+    "https://arxiv.org/html/2612.02542v1#S1.SS1",
+    "https://arxiv.org/html/2612.02542v1#S1.SS4"
+  ],
+  "fields": [
+    "Statistical Mechanics",
+    "Condensed Matter",
+    "Mathematical Physics"
+  ],
+  "verify": "lean",
+  "verify_note": "Use Lean 4 and Mathlib to prove the quantified first-zero comparison or its negation for the stated finite edge and spin sums. A disproof must certify the cover hypotheses, a least positive zero for the base, and the absence of any earlier cover zero.",
+  "authors": [
+    "Yusuke Watanabe"
+  ],
+  "year": 2026,
+  "proposer": "rpinho"
+}
